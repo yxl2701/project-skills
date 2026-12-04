@@ -1,5 +1,7 @@
 # Project Skills · 项目工程技能集
 
+[![Validate collection](https://github.com/yxl2701/project-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/yxl2701/project-skills/actions/workflows/validate.yml)
+
 Agent-facing workflows for building, verifying and delivering software projects.
 
 本仓库的读者是执行项目任务的 Agent。先读取 [AGENTS.md](AGENTS.md)，再通过 [catalog.json](catalog.json) 选择任务匹配的入口。集合包含 1 个总工作流、5 个阶段工作流、10 个专项能力和 1 个选配上游原版。各 `SKILL.md` 包含执行前输入、执行步骤、完成条件、失败处理和返回产物。
@@ -43,6 +45,8 @@ Agent-facing workflows for building, verifying and delivering software projects.
 仅在用户要求将集合安装到目标工具时执行。先读取目标目录状态，在集合根目录运行。Python 3.8+。参数 `--project` 后填写已经存在的项目目录；`--user` 则表示在本机该工具的用户级目录使用。选择其一。将示例路径替换为已确认的目标项目路径。
 
 ```bash
+git clone https://github.com/yxl2701/project-skills.git
+cd project-skills
 python3 tools/install.py codex --project ~/Projects/your-app --dry-run
 python3 tools/install.py codex --project ~/Projects/your-app
 python3 tools/install.py claude --project ~/Projects/your-app --only project-ui-style project-frontend
