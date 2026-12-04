@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目文档与技术写作"
+  short_description: "面向读者撰写项目说明、操作指南、接口说明和决策记录，并验证示例。"
+  default_prompt: "使用 $project-docs 为第一次接手仓库的开发者写一份能实际跑通的上手说明。"

@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "executor": "agent",
+  "entry_skill": "project-delivery",
+  "instructions": "Read SKILL.md and current stage. Evaluate conditions using project evidence. next applies only after exit is satisfied; mode and task scope determine the requested endpoint.",
+  "statuses": [
+    "pending",
+    "active",
+    "blocked",
+    "complete"
+  ],
+  "modes": {
+    "plan": {
+      "end": "requested planning artifacts ready",
+      "implementation": false
+    },
+    "review": {
+      "end": "requested findings and evidence delivered",
+      "implementation": false
+    },
+    "implement": {
+      "end": "requested implementation and delivery accepted by observable criteria",
+      "implementation": true
+    }
+  },
+  "stages": [
+    {
+      "id": "discovery",
+      "skill": "workflow-discovery",
+      "uses": [
+        "project-spec"
+      ],
+      "exit": "目标、现状、验收和影响当前决策的约束已有依据",
+      "next": "design",
+      "returns": [
+        {
+          "to": "discovery",
+          "when": "目标或关键业务规则变化"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "skill": "workflow-design",
+      "uses": [
+        "project-spec",
+        "project-ui-style",
+        "project-api",
+        "project-data"
+      ],
+      "exit": "方案一致，首项任务依赖满足，验收动作可执行",
+      "next": "build",
+      "returns": [
+        {
+          "to": "discovery",
+          "when": "目标或规则需要澄清"
+        },
+        {
+          "to": "design",
+          "when": "方案或契约不一致"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "skill": "workflow-build",
+      "uses": [
+        "project-frontend",
+        "project-backend",
+        "project-api",
+        "project-data",
+        "project-code-quality",
+        "project-docs"
+      ],
+      "exit": "约定实现就绪，相关自测有证据，真实验收入口可访问",
+      "next": "verify",
+      "returns": [
+        {
+          "to": "build",
+          "when": "实现缺陷"
+        },
+        {
+          "to": "design",
+          "when": "设计或契约需要改变"
+        },
+        {
+          "to": "discovery",
+          "when": "目标与实现依据冲突"
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "skill": "workflow-verify",
+      "uses": [
+        "project-integration",
+        "project-code-quality"
+      ],
+      "exit": "本次验收和受影响回归在当前版本通过",
+      "next": "deliver",
+      "returns": [
+        {
+          "to": "build",
+          "when": "实现缺陷"
+        },
+        {
+          "to": "design",
+          "when": "方案不满足约定"
+        },
+        {
+          "to": "discovery",
+          "when": "需求歧义影响验收"
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "skill": "workflow-deliver",
+      "uses": [
+        "project-docs",
+        "project-release"
+      ],
+      "exit": "本次指定的代码、制品、文档或实际部署全部交付并验证",
+      "next": null,
+      "returns": [
+        {
+          "to": "verify",
+          "when": "交付检查发现行为问题"
+        },
+        {
+          "to": "deliver",
+          "when": "恢复发布环境后复验"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "task": "greenfield",
+      "entry": "discovery"
+    },
+    {
+      "task": "takeover",
+      "entry": "discovery",
+      "resume": "Inspect existing artifacts, reuse valid outputs, then enter the first stage with missing inputs or unfulfilled acceptance."
+    },
+    {
+      "task": "feature",
+      "entry": "discovery",
+      "resume": "Confirm behavior delta, reuse existing architecture, design and implement affected scope."
+    },
+    {
+      "task": "bugfix",
+      "entry": "discovery",
+      "resume": "Reproduce and confirm expected behavior. With an established cause and unchanged contract, enter build; otherwise resolve affected design."
+    },
+    {
+      "task": "refactor",
+      "entry": "discovery",
+      "resume": "Establish observable behavior baseline before design and controlled implementation."
+    },
+    {
+      "task": "small_task",
+      "entry": "discovery",
+      "resume": "Compress relevant stages into one turn and invoke needed specialties directly."
+    }
+  ],
+  "rules": {
+    "skip": "Reuse an existing stage output only after confirming it is valid, or record why it is inapplicable.",
+    "blocked": "Continue independent authorized work; retain missing acceptance and the concrete resumption condition.",
+    "change": "Update affected requirements, tasks and evidence; retain valid unrelated work.",
+    "resume": "Read the existing progress record and verify it against current artifacts before acting."
+  }
+}

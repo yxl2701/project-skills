@@ -1,0 +1,353 @@
+{
+  "version": 3,
+  "entry": "project-delivery",
+  "skills": [
+    {
+      "id": "project-delivery",
+      "title": "项目开发入口",
+      "when": "端到端项目开发、接手续做、新增功能、整改或长期迭代",
+      "output": "按当前目标完成的项目工程产物、有效验收证据与可恢复的工作进度",
+      "related": [
+        "workflow-discovery",
+        "workflow-design",
+        "workflow-build",
+        "workflow-verify",
+        "workflow-deliver"
+      ],
+      "path": "skills/project-delivery/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "orchestrator"
+    },
+    {
+      "id": "project-spec",
+      "title": "需求与架构设计",
+      "when": "业务规则未定、要划模块边界或计划兼容变更",
+      "output": "行为场景、模块职责、技术取舍、验收与实施顺序",
+      "related": [
+        "project-api",
+        "project-data"
+      ],
+      "path": "skills/project-spec/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-ui-style",
+      "title": "UI 风格与设计系统",
+      "when": "版式、主题、视觉规范、信息层级或模板感",
+      "output": "结合真实内容的设计方向、语义 tokens 和 DESIGN.md",
+      "related": [
+        "project-frontend"
+      ],
+      "path": "skills/project-ui-style/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-frontend",
+      "title": "前端实现与交互",
+      "when": "改页面、状态、表单、可访问性或响应式",
+      "output": "接入真实数据的界面、异常恢复和交互验证",
+      "related": [
+        "project-ui-style",
+        "project-api",
+        "project-integration"
+      ],
+      "path": "skills/project-frontend/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-api",
+      "title": "接口与契约",
+      "when": "两个调用方需就字段、错误、重试或版本达成一致",
+      "output": "一处权威契约、成功与失败样例和兼容边界",
+      "related": [
+        "project-frontend",
+        "project-backend"
+      ],
+      "path": "skills/project-api/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-backend",
+      "title": "后端与业务逻辑",
+      "when": "实现服务端业务、任务、鉴权边界或一致性写入",
+      "output": "用例实现、事务与失败语义、可验证的最终状态",
+      "related": [
+        "project-api",
+        "project-data",
+        "project-integration"
+      ],
+      "path": "skills/project-backend/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-data",
+      "title": "数据建模与迁移",
+      "when": "演进数据结构、约束、查询、索引和历史记录",
+      "output": "兼容变更顺序、演练、数据校验与恢复条件",
+      "related": [
+        "project-backend",
+        "project-release"
+      ],
+      "path": "skills/project-data/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-code-quality",
+      "title": "代码质量与重构",
+      "when": "审查改动、清理重复规则、提高可维护性或补行为测试",
+      "output": "按影响排序的定位和改法，或经过回归的最小重构",
+      "related": [
+        "project-integration"
+      ],
+      "path": "skills/project-code-quality/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-integration",
+      "title": "联调与系统验收",
+      "when": "跨层故障、前后端对不上或需要端到端验收",
+      "output": "从入口到读回的证据、最早偏差与真实覆盖范围",
+      "related": [
+        "project-api",
+        "project-code-quality"
+      ],
+      "path": "skills/project-integration/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-docs",
+      "title": "项目文档与技术写作",
+      "when": "写 README、接手指南、接口文档、运行手册或 ADR",
+      "output": "给目标读者的成稿、跑通的示例和适用版本",
+      "related": [
+        "project-api",
+        "project-release"
+      ],
+      "path": "skills/project-docs/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "project-release",
+      "title": "发布、回退与交接",
+      "when": "交付版本、检查迁移兼容、回退或换维护人",
+      "output": "制品入口、发布顺序、冒烟证据、恢复与下一步",
+      "related": [
+        "project-integration",
+        "project-docs"
+      ],
+      "path": "skills/project-release/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ],
+      "kind": "capability"
+    },
+    {
+      "id": "openspec-apply-change",
+      "title": "OpenSpec 原版实施流程",
+      "when": "项目已采用 OpenSpec，并有待执行的具体 change",
+      "output": "按该 change 的 tasks 推进实施并更新进度",
+      "related": [
+        "project-spec",
+        "project-integration"
+      ],
+      "path": "upstream/openspec-apply-change/SKILL.md",
+      "default": false,
+      "requires": "OpenSpec CLI 和已初始化的项目",
+      "upstream": "Fission-AI/OpenSpec",
+      "version": "2.2.0",
+      "sha256": "a8933b263ab01b4ce0a04ac805bd5321cadab78c84b6717b8617fea7eb2dc7dc",
+      "kind": "upstream"
+    },
+    {
+      "id": "workflow-build",
+      "title": "工作流阶段：实现与自测",
+      "kind": "workflow",
+      "when": "用于按方案持续实现功能或修复缺陷。组织前端、后端、契约和数据的工作顺序，完成一条真实路径再扩展后续功能。",
+      "output": "约定实现就绪，相关自测有证据，真实验收入口可访问",
+      "related": [
+        "project-frontend",
+        "project-backend",
+        "project-api",
+        "project-data",
+        "project-code-quality",
+        "project-docs"
+      ],
+      "path": "skills/workflow-build/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "执行步骤",
+        "阶段产物",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ]
+    },
+    {
+      "id": "workflow-deliver",
+      "title": "工作流阶段：交付与继续维护",
+      "kind": "workflow",
+      "when": "用于将已验证结果整理成交付，完成文档、发布准备或已授权部署，保留后续维护和跨 Agent 续接所需信息。",
+      "output": "本次指定的代码、制品、文档或实际部署全部交付并验证",
+      "related": [
+        "project-docs",
+        "project-release"
+      ],
+      "path": "skills/workflow-deliver/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "执行步骤",
+        "阶段产物",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ]
+    },
+    {
+      "id": "workflow-design",
+      "title": "工作流阶段：设计与拆解",
+      "kind": "workflow",
+      "when": "用于已明确目标后的产品、技术和实现方案设计。协调架构、UI、契约和数据专项，形成按依赖排序且可验证的实施任务。",
+      "output": "方案一致，首项任务依赖满足，验收动作可执行",
+      "related": [
+        "project-spec",
+        "project-ui-style",
+        "project-api",
+        "project-data"
+      ],
+      "path": "skills/workflow-design/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "执行步骤",
+        "阶段产物",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ]
+    },
+    {
+      "id": "workflow-discovery",
+      "title": "工作流阶段：理解与调研",
+      "kind": "workflow",
+      "when": "用于工程工作流的起点或接手阶段。理解目标、核对现状、调查关键不确定性，形成有依据的需求与验收范围。",
+      "output": "目标、现状、验收和影响当前决策的约束已有依据",
+      "related": [
+        "project-spec"
+      ],
+      "path": "skills/workflow-discovery/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "执行步骤",
+        "阶段产物",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ]
+    },
+    {
+      "id": "workflow-verify",
+      "title": "工作流阶段：验收与修正",
+      "kind": "workflow",
+      "when": "用于实施完成后的需求验收、联调、代码评审和回归。确认结果达到目标，按缺陷根因回到对应阶段修正并重新验证。",
+      "output": "本次验收和受影响回归在当前版本通过",
+      "related": [
+        "project-integration",
+        "project-code-quality"
+      ],
+      "path": "skills/workflow-verify/SKILL.md",
+      "default": true,
+      "execution_sections": [
+        "执行前读取",
+        "执行步骤",
+        "阶段产物",
+        "完成条件",
+        "失败处理",
+        "返回与交接"
+      ]
+    }
+  ],
+  "routing": {
+    "audience": "agent",
+    "selection": "For end-to-end project work load project-delivery, then the current workflow stage. For bounded specialist requests invoke the matching capability directly.",
+    "related_semantics": "Optional next skills. Load only when the current task crosses their boundary.",
+    "path_base": "directory containing catalog.json",
+    "dependency_fallback": "Use host skill discovery, then sibling paths when present. Missing optional skills do not block applicable steps in the current skill."
+  },
+  "workflow": "skills/project-delivery/references/workflow.json"
+}

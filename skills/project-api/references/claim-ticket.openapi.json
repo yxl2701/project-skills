@@ -1,0 +1,233 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "工单认领示例",
+    "version": "1.0.0",
+    "description": "独立示例。资源可见性按工作区限定，操作者来自可信身份。"
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/workspaces/{workspaceId}/tickets/{ticketId}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/workspaceId"
+        },
+        {
+          "$ref": "#/components/parameters/ticketId"
+        }
+      ],
+      "get": {
+        "operationId": "getTicket",
+        "summary": "读取工单",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ticket"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/workspaces/{workspaceId}/tickets/{ticketId}/claim": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/workspaceId"
+        },
+        {
+          "$ref": "#/components/parameters/ticketId"
+        }
+      ],
+      "post": {
+        "operationId": "claimTicket",
+        "summary": "认领工单；本人重试返回已有结果",
+        "description": "工作区外或不存在的资源返回 404。可见但缺少认领权限返回 403。两人同时认领只有一位成为所有者。",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ticket"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "parameters": {
+      "workspaceId": {
+        "name": "workspaceId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "ticketId": {
+        "name": "ticketId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "Ticket": {
+        "type": "object",
+        "required": [
+          "ticketId",
+          "workspaceId",
+          "state",
+          "ownerId"
+        ],
+        "properties": {
+          "ticketId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "open",
+              "claimed"
+            ]
+          },
+          "ownerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "state": {
+                "const": "open"
+              },
+              "ownerId": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "properties": {
+              "state": {
+                "const": "claimed"
+              },
+              "ownerId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "Ticket": {
+        "description": "当前资源",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Ticket"
+            },
+            "example": {
+              "ticketId": "42",
+              "workspaceId": "support",
+              "state": "claimed",
+              "ownerId": "alice"
+            }
+          }
+        }
+      },
+      "Unauthenticated": {
+        "description": "缺少有效身份",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "UNAUTHENTICATED"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "资源可见，操作者缺少认领权限",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "CLAIM_FORBIDDEN"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "资源不存在或不在可见范围",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "TICKET_NOT_FOUND"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "已经由另一人认领；客户端应重新读取",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "ALREADY_CLAIMED"
+            }
+          }
+        }
+      }
+    }
+  }
+}

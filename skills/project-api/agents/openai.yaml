@@ -1,0 +1,4 @@
+interface:
+  display_name: "接口与契约"
+  short_description: "定义跨模块或前后端可共同验证的输入、错误、并发语义与兼容方式。"
+  default_prompt: "使用 $project-api 把这个功能的接口写成双方都能用同一组样例验证的契约。"

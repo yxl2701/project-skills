@@ -1,0 +1,4 @@
+interface:
+  display_name: "工作流阶段：理解与调研"
+  short_description: "从实际项目现状确认目标、关键约束和最先需要解决的问题。"
+  default_prompt: "使用 $workflow-discovery 从实际项目现状确认目标、关键约束和最先需要解决的问题。"

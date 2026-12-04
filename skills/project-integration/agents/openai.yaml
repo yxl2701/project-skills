@@ -1,0 +1,4 @@
+interface:
+  display_name: "联调与系统验收"
+  short_description: "沿用户入口追踪跨层数据，定位最早出现偏差的环节并复测可见结果。"
+  default_prompt: "使用 $project-integration 从实际入口复现这个现象，找出第一处偏差并验证修复效果。"

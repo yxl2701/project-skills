@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码质量与重构"
+  short_description: "按仓库约定检查可维护性，通过稳定的行为测试保护小步重构。"
+  default_prompt: "使用 $project-code-quality 评审这个改动，把最影响正确性和维护成本的问题定位到代码上。"

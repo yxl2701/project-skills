@@ -1,0 +1,4 @@
+interface:
+  display_name: "发布、回退与交接"
+  short_description: "安排可观测的发布与回退，把兼容边界、验证证据和下一步交给接手人。"
+  default_prompt: "使用 $project-release 把已验证的改动整理成能执行的发布、恢复与交接步骤。"

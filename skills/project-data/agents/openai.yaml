@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据建模与迁移"
+  short_description: "规划数据约束、索引及兼容迁移，校验旧数据、回填结果与恢复路径。"
+  default_prompt: "使用 $project-data 为这次数据结构变化设计兼容迁移并在隔离数据上验证重跑。"

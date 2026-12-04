@@ -1,0 +1,4 @@
+interface:
+  display_name: 项目工程总工作流
+  short_description: 组织完整项目开发的阶段推进、专项调用、验收修正和跨会话续接。
+  default_prompt: 使用 $project-delivery 从当前项目状态推进到本次要求的交付结果。

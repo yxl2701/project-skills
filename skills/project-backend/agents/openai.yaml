@@ -1,0 +1,4 @@
+interface:
+  display_name: "后端与业务逻辑"
+  short_description: "在服务端落实业务约束、权限与原子写入，保证并发和重试下结果一致。"
+  default_prompt: "使用 $project-backend 沿现有路由和业务层实现这个写入操作，验证权限、重试和并发。"

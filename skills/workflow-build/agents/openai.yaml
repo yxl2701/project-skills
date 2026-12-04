@@ -1,0 +1,4 @@
+interface:
+  display_name: "工作流阶段：实现与自测"
+  short_description: "组织相关专项实现功能，处理故障并保持产物与需求一致。"
+  default_prompt: "使用 $workflow-build 组织相关专项实现功能，处理故障并保持产物与需求一致。"

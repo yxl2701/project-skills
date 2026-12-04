@@ -1,0 +1,4 @@
+interface:
+  display_name: "工作流阶段：交付与继续维护"
+  short_description: "交付已验证的产物和说明，完成发布范围内的工作与后续衔接。"
+  default_prompt: "使用 $workflow-deliver 交付已验证的产物和说明，完成发布范围内的工作与后续衔接。"

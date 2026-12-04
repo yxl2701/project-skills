@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端实现与交互"
+  short_description: "把用户流程做成可操作界面，处理真实数据、键盘操作和失败恢复。"
+  default_prompt: "使用 $project-frontend 实现这个主要操作，接上真实数据并验证失败后的恢复路径。"

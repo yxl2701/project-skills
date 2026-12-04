@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 风格与设计系统"
+  short_description: "根据内容和使用场景决定界面风格，把取舍落实成设计规范和语义变量。"
+  default_prompt: "使用 $project-ui-style 为这个产品选一个有依据的视觉方向，用真实内容说明如何落到页面。"
