@@ -1,4 +1,4 @@
 interface:
   display_name: "代码质量与重构"
-  short_description: "按仓库约定检查可维护性，通过稳定的行为测试保护小步重构。"
-  default_prompt: "使用 $project-code-quality 评审这个改动，把最影响正确性和维护成本的问题定位到代码上。"
+  short_description: "用基线、行为回归和实测结果推进评审、性能优化、精简与边界排查。"
+  default_prompt: "使用 $project-code-quality 处理当前评审或优化任务，先建立基线，再按影响推进，报告验证证据、实际收益和剩余限制。"

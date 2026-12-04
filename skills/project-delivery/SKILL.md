@@ -54,7 +54,7 @@ description: "用于端到端项目开发、接手并继续已有工程、新增
 | 接口与跨模块契约 | `project-api` |
 | 后端用例与业务一致性 | `project-backend` |
 | 数据结构、索引与迁移 | `project-data` |
-| 代码评审、重构和行为回归 | `project-code-quality` |
+| 代码评审、性能优化、精简和行为回归 | `project-code-quality` |
 | 故障定位、系统联调和验收 | `project-integration` |
 | 项目与维护文档 | `project-docs` |
 | 制品、发布和回退 | `project-release` |

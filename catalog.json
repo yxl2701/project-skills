@@ -142,15 +142,17 @@
     {
       "id": "project-code-quality",
       "title": "代码质量与重构",
-      "when": "审查改动、清理重复规则、提高可维护性或补行为测试",
-      "output": "按影响排序的定位和改法，或经过回归的最小重构",
+      "when": "代码评审、性能优化、代码精简、边界排查、方案复审或可维护性重构",
+      "output": "有基线与证据的发现，或保留约定行为并经回归验证的改动、实际收益和剩余限制",
       "related": [
+        "project-spec",
         "project-integration"
       ],
       "path": "skills/project-code-quality/SKILL.md",
       "default": true,
       "execution_sections": [
         "执行前读取",
+        "执行步骤",
         "完成条件",
         "失败处理",
         "返回与交接"

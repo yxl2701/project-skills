@@ -8,7 +8,7 @@ Agent-facing workflows for building, verifying and delivering software projects.
 
 ## 调用顺序
 
-1. 匹配任务。纯界面风格使用 `project-ui-style`，组件交互使用 `project-frontend`，代码评审使用 `project-code-quality`，文档产出使用 `project-docs`。涉及多个层的实现从 `project-delivery` 进入。
+1. 匹配任务。纯界面风格使用 `project-ui-style`，组件交互使用 `project-frontend`，代码评审、性能优化、精简和边界排查使用 `project-code-quality`，文档产出使用 `project-docs`。涉及多个层的实现从 `project-delivery` 进入。
 2. 读取所选 Skill 正文，按需加载其引用。输入从目标项目读取，输出写入本次任务指定的项目文件或用户要求的回复格式。
 3. 执行步骤并验证对应完成条件。规划、评审、实现三种工作模式按本次请求选择。实现任务以落地的代码和运行结果交付。
 4. 涉及另一层时传递产物和约束，再调用对应专项。将已验证、未验证与阻塞状态落实到具体结果。
@@ -80,7 +80,10 @@ python3 examples/claim-ticket/check.py
 使用 $project-delivery 接手当前项目，核对已有进度，完成本次功能并验证。
 使用 $project-delivery 只做规划，产出可实施的任务和验收条件。
 使用 $project-code-quality 仅评审当前改动，给出问题、证据和修正建议。
+使用 $project-code-quality 优化当前模块，先测量瓶颈，再实施并回归，报告实际收益与代价。
 ```
+
+对“大幅提速、减少代码、全面排查、重新打磨”等请求，`project-code-quality` 会建立基线、保护约定行为、按影响推进并验证实际收益。深入方法见[优化与审查方法](skills/project-code-quality/references/optimization-review.md)。数值目标需实测，审查需说明覆盖范围，达到约定验收后停止。
 
 无需将所有技能全文放入项目指令。主工作流按需加载当前阶段，再加载所需专项。技能描述执行方法，不绑定特定模型、Web 框架或多 Agent 架构。
 
